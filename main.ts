@@ -8,7 +8,8 @@ if (excuse.length > 280 || excuse.includes("\n")) {
   throw new Error("excuse must be one line of at most 280 characters");
 }
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
+const outDir =
+  process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true }); // ensure the output directory exists
 writeFileSync(join(outDir, "entry.txt"), excuse, "utf8");
 console.log(excuse);
